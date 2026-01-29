@@ -1,0 +1,12 @@
+---
+import { getAllPost } from './post-collection.api';
+import PostCard from './components/post-card.astro';
+
+const post = await getAllPost();
+---
+
+<section>
+  <div class="grid max-w-[895px] gap-8 xl:grid-cols-2">
+    {post.map(post => <PostCard post={post} />)}
+  </div>
+</section>
